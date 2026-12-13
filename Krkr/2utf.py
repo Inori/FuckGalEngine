@@ -25,8 +25,9 @@ def int2byte(num):
 
 flist = walk('data')
 for fn in flist:
-    src = open(fn, 'r', encoding='sjis‘， errors='ignore')
+    src = open(fn, 'r', encoding='sjis', errors='ignore')
     dstname = 'patch' + fn[4:]
+    os.makedirs(os.path.dirname(dstname), exist_ok=True)
     dst = open(dstname, 'w', encoding='utf16')
 
     try:
